@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/font-awesome.css' %}">
+    <link rel="stylesheet" href="{% static 'css/templatemo-hexashop.css' %}">
+</head>
+<body>
+    <header class="header-area header-sticky">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <nav class="main-nav" style="display: flex; justify-content: space-between; align-items: center; padding: 10px;">
+                        <a href="/index/" class="logo">
+                            <img src="/static/images/logo.png">
+                        </a>
+                        <ul class="nav" style="display: flex; gap: 15px; align-items: center;">
+                            <li><a href="/index/">Home</a></li>
+                            <li><a href="/products/">Products</a></li>
+                            <li><a href="/cart/"><i class="fa fa-shopping-cart"></i> Cart ({{ cart_count }})</a></li>
+                            {% if user.is_authenticated %}
+                                <li><a href="/profile/"><i class="fa fa-user"></i> Profile</a></li>
+                                <li><a href="/logout/"><i class="fa fa-sign-out"></i> Logout</a></li>
+                            {% else %}
+                                <li><a href="/login/"><i class="fa fa-sign-in"></i> Login</a></li>
+                            {% endif %}
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mt-5 pt-5">
+        <h2 class="pt-5">Checkout</h2>
+        <table class="table ">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                    <tr>
+                        <td>{{ item.item.name }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>${{ item.item.price }}</td>
+                        <td>${{ item.total_price }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <h3 class="pt-2">Total: ${{ total }}</h3>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-success mt-5">Place Order</button>
+        </form>
+    </div>
+</body>
+</html>
